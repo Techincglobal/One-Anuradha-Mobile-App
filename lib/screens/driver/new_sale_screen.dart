@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/cupertino.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:signature/signature.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -603,10 +604,43 @@ class _NewSaleScreenState extends State<NewSaleScreen> {
   }
 }
 
-class _SaleSavedScreen extends StatelessWidget {
+class _SaleSavedScreen extends StatefulWidget {
   final SaleReceipt receipt;
 
   const _SaleSavedScreen({required this.receipt});
+
+  @override
+  State<_SaleSavedScreen> createState() => _SaleSavedScreenState();
+}
+
+class _SaleSavedScreenState extends State<_SaleSavedScreen> {
+  bool _sharing = false;
+
+  Future<void> _sharePdf() async {
+    setState(() => _sharing = true);
+    try {
+      final path = await FrappeClient.instance.downloadFile(
+        widget.receipt.pdfUrl,
+        '${widget.receipt.name}.pdf',
+      );
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(path)],
+          text: 'Invoice ${widget.receipt.name}',
+        ),
+      );
+    } on FrappeException catch (e) {
+      if (mounted) {
+        await showAppleAlert(
+          context,
+          title: 'Could Not Share PDF',
+          message: e.message,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _sharing = false);
+    }
+  }
 
   Future<void> _openUrl(String relativeOrAbs) async {
     final uri = Uri.parse(FrappeClient.instance.absoluteUrl(relativeOrAbs));
@@ -637,7 +671,7 @@ class _SaleSavedScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      receipt.name,
+                      widget.receipt.name,
                       style: TextStyle(
                         fontSize: 14,
                         color: CupertinoDynamicColor.resolve(
@@ -649,8 +683,8 @@ class _SaleSavedScreen extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       AppleFormat.money(
-                        receipt.grandTotal,
-                        currency: receipt.currency,
+                        widget.receipt.grandTotal,
+                        currency: widget.receipt.currency,
                       ),
                       style: const TextStyle(
                         fontSize: 28,
@@ -663,9 +697,10 @@ class _SaleSavedScreen extends StatelessWidget {
               ),
               const SizedBox(height: 18),
               ApplePrimaryButton(
-                label: 'Open Invoice PDF',
-                icon: CupertinoIcons.doc_text_fill,
-                onPressed: () => _openUrl(receipt.pdfUrl),
+                label: 'Share Invoice PDF',
+                icon: CupertinoIcons.share,
+                loading: _sharing,
+                onPressed: _sharePdf,
               ),
               const SizedBox(height: 10),
               CupertinoButton(
@@ -674,7 +709,7 @@ class _SaleSavedScreen extends StatelessWidget {
                   context,
                 ),
                 borderRadius: BorderRadius.circular(13),
-                onPressed: () => _openUrl(receipt.receiptUrl),
+                onPressed: () => _openUrl(widget.receipt.receiptUrl),
                 child: const Text('Print Receipt'),
               ),
               const Spacer(),

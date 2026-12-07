@@ -56,6 +56,9 @@ class _YardTripsScreenState extends State<YardTripsScreen> {
     final drivers = (opts['drivers'] as List? ?? const [])
         .map((e) => Map<String, dynamic>.from(e))
         .toList();
+    final employees = (opts['employees'] as List? ?? const [])
+        .map((e) => Map<String, dynamic>.from(e))
+        .toList();
     if (vehicles.isEmpty || drivers.isEmpty) {
       await showAppleAlert(
         context,
@@ -69,6 +72,7 @@ class _YardTripsScreenState extends State<YardTripsScreen> {
 
     var selectedVehicle = vehicles.first;
     var selectedDriver = drivers.first['name'].toString();
+    final selectedHelpers = <String>{};
     final routeController = TextEditingController();
     bool starting = false;
 
@@ -198,6 +202,60 @@ class _YardTripsScreenState extends State<YardTripsScreen> {
                             controller: routeController,
                             placeholder: 'Route (e.g. Colombo North)',
                           ),
+                          if (employees.isNotEmpty) ...[
+                            const SizedBox(height: 14),
+                            const Text(
+                              'Helpers (optional)',
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: employees.take(20).map((emp) {
+                                final id = emp['name'].toString();
+                                final label =
+                                    (emp['employee_name'] ?? id).toString();
+                                final active = selectedHelpers.contains(id);
+                                return CupertinoButton(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 6,
+                                  ),
+                                  minimumSize: const Size(0, 32),
+                                  color: active
+                                      ? AppleColors.primary
+                                      : CupertinoDynamicColor.resolve(
+                                          AppleColors.fill,
+                                          ctx,
+                                        ),
+                                  borderRadius: BorderRadius.circular(999),
+                                  onPressed: () => setModalState(() {
+                                    if (active) {
+                                      selectedHelpers.remove(id);
+                                    } else {
+                                      selectedHelpers.add(id);
+                                    }
+                                  }),
+                                  child: Text(
+                                    label,
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      color: active
+                                          ? CupertinoColors.white
+                                          : CupertinoDynamicColor.resolve(
+                                              AppleColors.label,
+                                              ctx,
+                                            ),
+                                    ),
+                                  ),
+                                );
+                              }).toList(),
+                            ),
+                          ],
                         ],
                       ),
                     ),
@@ -212,6 +270,7 @@ class _YardTripsScreenState extends State<YardTripsScreen> {
                             vehicle: selectedVehicle,
                             driver: selectedDriver,
                             route: routeController.text.trim(),
+                            helpers: selectedHelpers.toList(),
                           );
                           if (ctx.mounted) Navigator.of(ctx).pop(name);
                         } on FrappeException catch (e) {

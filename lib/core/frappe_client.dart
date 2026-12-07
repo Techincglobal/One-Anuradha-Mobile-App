@@ -107,6 +107,22 @@ class FrappeClient {
     return '$_baseUrl${pathOrUrl.startsWith('/') ? '' : '/'}$pathOrUrl';
   }
 
+  Future<String> downloadFile(String pathOrUrl, String filename) async {
+    await init();
+    if (_baseUrl.isEmpty) {
+      throw const FrappeException('Please sign in to a server first.');
+    }
+    final dir = await getTemporaryDirectory();
+    final safeName = filename.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_');
+    final savePath = '${dir.path}/$safeName';
+    try {
+      await _dio!.download(absoluteUrl(pathOrUrl), savePath);
+      return savePath;
+    } on DioException catch (e) {
+      throw FrappeException(_extractError(e));
+    }
+  }
+
   Future<dynamic> _get(
     String path, {
     Map<String, dynamic>? query,
