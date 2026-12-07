@@ -21,12 +21,12 @@ class FrappeClient {
   FrappeClient._();
   static final FrappeClient instance = FrappeClient._();
 
-  static const _prefUrlKey = 'frappe_server_url';
+  static const defaultServerUrl = 'https://anuradha.nxtgenerp.com';
   static const _prefUserKey = 'frappe_last_user';
 
   Dio? _dio;
   CookieJar? _cookieJar;
-  String _baseUrl = '';
+  final String _baseUrl = defaultServerUrl;
   String _lastUser = '';
 
   String get baseUrl => _baseUrl;
@@ -35,7 +35,6 @@ class FrappeClient {
   Future<void> init() async {
     if (_dio != null) return;
     final prefs = await SharedPreferences.getInstance();
-    _baseUrl = prefs.getString(_prefUrlKey) ?? '';
     _lastUser = prefs.getString(_prefUserKey) ?? '';
 
     try {
@@ -57,30 +56,11 @@ class FrappeClient {
     _dio!.interceptors.add(CookieManager(_cookieJar!));
   }
 
-  String _normaliseUrl(String raw) {
-    var url = raw.trim();
-    if (!url.startsWith('http://') && !url.startsWith('https://')) {
-      url = 'https://$url';
-    }
-    while (url.endsWith('/')) {
-      url = url.substring(0, url.length - 1);
-    }
-    return url;
-  }
-
-  Future<void> setServerUrl(String raw) async {
-    await init();
-    _baseUrl = _normaliseUrl(raw);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_prefUrlKey, _baseUrl);
-  }
-
   Future<void> login({
-    required String serverUrl,
     required String username,
     required String password,
   }) async {
-    await setServerUrl(serverUrl);
+    await init();
     await _post('/api/method/login', data: {
       'usr': username.trim(),
       'pwd': password,

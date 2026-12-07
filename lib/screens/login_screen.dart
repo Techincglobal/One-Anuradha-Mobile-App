@@ -13,7 +13,6 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final _urlController = TextEditingController();
   final _userController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _loading = false;
@@ -28,33 +27,29 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _loadSaved() async {
     await FrappeClient.instance.init();
     if (!mounted) return;
-    _urlController.text = FrappeClient.instance.baseUrl;
     _userController.text = FrappeClient.instance.lastUser;
   }
 
   @override
   void dispose() {
-    _urlController.dispose();
     _userController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
   Future<void> _signIn() async {
-    if (_urlController.text.trim().isEmpty ||
-        _userController.text.trim().isEmpty ||
+    if (_userController.text.trim().isEmpty ||
         _passwordController.text.isEmpty) {
       await showAppleAlert(
         context,
         title: 'Missing Details',
-        message: 'Enter your server URL, username, and password.',
+        message: 'Enter your username and password.',
       );
       return;
     }
     setState(() => _loading = true);
     try {
       await FrappeClient.instance.login(
-        serverUrl: _urlController.text,
         username: _userController.text,
         password: _passwordController.text,
       );
@@ -139,24 +134,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     padding: EdgeInsets.zero,
                     child: Column(
                       children: [
-                        _FieldRow(
-                          icon: CupertinoIcons.globe,
-                          child: CupertinoTextField.borderless(
-                            controller: _urlController,
-                            placeholder: 'Server URL (e.g. gas.example.com)',
-                            keyboardType: TextInputType.url,
-                            autocorrect: false,
-                            textInputAction: TextInputAction.next,
-                          ),
-                        ),
-                        Container(
-                          height: 0.5,
-                          margin: const EdgeInsets.only(left: 48),
-                          color: CupertinoDynamicColor.resolve(
-                            AppleColors.separator,
-                            context,
-                          ).withValues(alpha: 0.4),
-                        ),
                         _FieldRow(
                           icon: CupertinoIcons.person,
                           child: CupertinoTextField.borderless(
