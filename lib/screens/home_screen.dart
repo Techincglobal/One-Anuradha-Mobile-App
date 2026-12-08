@@ -182,19 +182,12 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
-                Padding(
-                  padding: const EdgeInsets.only(left: 4, bottom: 14),
-                  child: Text(
-                    'Hello ${_home.user}',
-                    style: TextStyle(
-                      fontSize: 15,
-                      color: CupertinoDynamicColor.resolve(
-                        AppleColors.secondaryLabel,
-                        context,
-                      ),
-                    ),
-                  ),
+                _WelcomeHeaderCard(
+                  user: _home.user,
+                  roleCount: tiles.length,
+                  tripCount: _home.trips.length,
                 ),
+                const SizedBox(height: 16),
                 if (tiles.isEmpty)
                   const AppleEmptyState(
                     icon: CupertinoIcons.lock_shield,
@@ -210,6 +203,161 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
               ]),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _WelcomeHeaderCard extends StatelessWidget {
+  final String user;
+  final int roleCount;
+  final int tripCount;
+
+  const _WelcomeHeaderCard({
+    required this.user,
+    required this.roleCount,
+    required this.tripCount,
+  });
+
+  String _greeting() {
+    final hour = DateTime.now().hour;
+    if (hour < 12) return 'Good morning';
+    if (hour < 17) return 'Good afternoon';
+    return 'Good evening';
+  }
+
+  String _initials(String name) {
+    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    if (parts.isEmpty) return 'G';
+    if (parts.length == 1) return parts.first[0].toUpperCase();
+    return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF0A84FF), Color(0xFF0051D5)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF0A84FF).withValues(alpha: 0.24),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 46,
+                height: 46,
+                decoration: BoxDecoration(
+                  color: CupertinoColors.white.withValues(alpha: 0.2),
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  _initials(user),
+                  style: const TextStyle(
+                    color: CupertinoColors.white,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _greeting(),
+                      style: TextStyle(
+                        color: CupertinoColors.white.withValues(alpha: 0.85),
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      user,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: CupertinoColors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _HeaderBadge(
+                icon: CupertinoIcons.flame_fill,
+                text: 'One Anuradha',
+              ),
+              _HeaderBadge(
+                icon: CupertinoIcons.square_grid_2x2_fill,
+                text: '$roleCount ${roleCount == 1 ? 'workspace' : 'workspaces'}',
+              ),
+              if (tripCount > 0)
+                _HeaderBadge(
+                  icon: CupertinoIcons.car_detailed,
+                  text: '$tripCount active ${tripCount == 1 ? 'trip' : 'trips'}',
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeaderBadge extends StatelessWidget {
+  final IconData icon;
+  final String text;
+
+  const _HeaderBadge({required this.icon, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: CupertinoColors.white.withValues(alpha: 0.18),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 13, color: CupertinoColors.white),
+          const SizedBox(width: 5),
+          Text(
+            text,
+            style: const TextStyle(
+              color: CupertinoColors.white,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ],

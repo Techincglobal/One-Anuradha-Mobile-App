@@ -27,6 +27,7 @@ void main() {
     expect(find.text('Gate Check'), findsOneWidget);
     expect(find.text('Decisions'), findsOneWidget);
     expect(find.text('Cash Settlement'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Float & Balances'), 200);
     expect(find.text('Float & Balances'), findsOneWidget);
   });
 }
