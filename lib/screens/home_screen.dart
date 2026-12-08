@@ -97,11 +97,14 @@ class _HomeScreenState extends State<HomeScreen> {
           subtitle: 'Start trips, blind load counts and returns',
           icon: CupertinoIcons.cube_box_fill,
           color: AppleColors.warning,
-          onTap: () => Navigator.of(context).push(
-            CupertinoPageRoute(
-              builder: (_) => YardTripsScreen(roles: roles),
-            ),
-          ),
+          onTap: () async {
+            await Navigator.of(context).push(
+              CupertinoPageRoute(
+                builder: (_) => YardTripsScreen(roles: roles),
+              ),
+            );
+            _refresh();
+          },
         ),
       if (roles.contains('security'))
         _RoleTileData(
@@ -109,9 +112,12 @@ class _HomeScreenState extends State<HomeScreen> {
           subtitle: 'Scan a QR gate pass before a vehicle leaves',
           icon: CupertinoIcons.qrcode_viewfinder,
           color: AppleColors.success,
-          onTap: () => Navigator.of(context).push(
-            CupertinoPageRoute(builder: (_) => const GateCheckScreen()),
-          ),
+          onTap: () async {
+            await Navigator.of(context).push(
+              CupertinoPageRoute(builder: (_) => const GateCheckScreen()),
+            );
+            _refresh();
+          },
         ),
       if (roles.contains('manager') ||
           roles.contains('credit') ||

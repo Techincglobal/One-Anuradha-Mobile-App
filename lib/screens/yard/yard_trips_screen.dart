@@ -536,43 +536,56 @@ class _YardTripsScreenState extends State<YardTripsScreen> {
                                   onPressed: () => _dispatch(trip.name),
                                 ),
                               if (trip.status == 'Dispatched') ...[
-                                Text(
-                                  'Security return: ${trip.securityReturnSubmitted ? 'in' : 'waiting'} • Supervisor return: ${trip.supervisorReturnSubmitted ? 'in' : 'waiting'}',
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    color: secondary,
-                                  ),
-                                ),
-                                const SizedBox(height: 10),
-                                Wrap(
-                                  spacing: 8,
-                                  runSpacing: 8,
-                                  children: [
-                                    _ActionChip(
-                                      label: 'Gate Pass QR',
-                                      onTap: () => _showGatePassQr(trip),
+                                if (trip.leftGateOn == null ||
+                                    trip.leftGateOn!.isEmpty) ...[
+                                  Text(
+                                    'Waiting at gate • Scan Gate Pass to exit',
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      color: secondary,
                                     ),
-                                    if (isSec && !trip.securityReturnSubmitted)
-                                      _ActionChip(
-                                        label: 'Security Return Count',
-                                        onTap: () => _openCount(
-                                          trip.name,
-                                          'security_return',
-                                          'Security Return Count',
+                                  ),
+                                  const SizedBox(height: 10),
+                                  _ActionChip(
+                                    label: 'Gate Pass QR',
+                                    onTap: () => _showGatePassQr(trip),
+                                  ),
+                                ] else ...[
+                                  Text(
+                                    'Out on route • Security return: ${trip.securityReturnSubmitted ? 'in' : 'waiting'} • Supervisor return: ${trip.supervisorReturnSubmitted ? 'in' : 'waiting'}',
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      color: secondary,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 10),
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    children: [
+                                      if (isSec &&
+                                          !trip.securityReturnSubmitted)
+                                        _ActionChip(
+                                          label: 'Security Return Count',
+                                          onTap: () => _openCount(
+                                            trip.name,
+                                            'security_return',
+                                            'Security Return Count',
+                                          ),
                                         ),
-                                      ),
-                                    if (isSup &&
-                                        !trip.supervisorReturnSubmitted)
-                                      _ActionChip(
-                                        label: 'Supervisor Return Count',
-                                        onTap: () => _openCount(
-                                          trip.name,
-                                          'supervisor_return',
-                                          'Supervisor Return Count',
+                                      if (isSup &&
+                                          !trip.supervisorReturnSubmitted)
+                                        _ActionChip(
+                                          label: 'Supervisor Return Count',
+                                          onTap: () => _openCount(
+                                            trip.name,
+                                            'supervisor_return',
+                                            'Supervisor Return Count',
+                                          ),
                                         ),
-                                      ),
-                                  ],
-                                ),
+                                    ],
+                                  ),
+                                ],
                               ],
                               if (isSup && trip.status == 'Return Verified')
                                 ApplePrimaryButton(
