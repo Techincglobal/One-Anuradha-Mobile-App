@@ -184,6 +184,7 @@ class _HomeScreenState extends State<HomeScreen> {
               delegate: SliverChildListDelegate([
                 _WelcomeHeaderCard(
                   user: _home.user,
+                  company: _home.company,
                   roleCount: tiles.length,
                   tripCount: _home.trips.length,
                 ),
@@ -213,11 +214,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
 class _WelcomeHeaderCard extends StatelessWidget {
   final String user;
+  final String company;
   final int roleCount;
   final int tripCount;
 
   const _WelcomeHeaderCard({
     required this.user,
+    required this.company,
     required this.roleCount,
     required this.tripCount,
   });
@@ -313,8 +316,8 @@ class _WelcomeHeaderCard extends StatelessWidget {
             runSpacing: 8,
             children: [
               _HeaderBadge(
-                icon: CupertinoIcons.flame_fill,
-                text: 'One Anuradha',
+                icon: CupertinoIcons.building_2_fill,
+                text: company.isNotEmpty ? company : 'Gas Distribution',
               ),
               _HeaderBadge(
                 icon: CupertinoIcons.square_grid_2x2_fill,

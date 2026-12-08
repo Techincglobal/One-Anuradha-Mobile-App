@@ -1,5 +1,6 @@
 class HomeState {
   final String user;
+  final String company;
   final List<String> roles;
   final List<TripSummary> trips;
   final List<String> cylinderTypes;
@@ -8,6 +9,7 @@ class HomeState {
 
   const HomeState({
     required this.user,
+    this.company = '',
     required this.roles,
     required this.trips,
     required this.cylinderTypes,
@@ -18,6 +20,7 @@ class HomeState {
   factory HomeState.fromJson(Map<String, dynamic> json) {
     return HomeState(
       user: (json['user'] ?? '').toString(),
+      company: (json['company'] ?? '').toString(),
       roles: List<String>.from(json['roles'] ?? const []),
       trips: (json['trips'] as List? ?? const [])
           .map((e) => TripSummary.fromJson(Map<String, dynamic>.from(e)))
