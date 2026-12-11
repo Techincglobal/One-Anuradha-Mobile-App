@@ -183,7 +183,11 @@ class _DecisionsScreenState extends State<DecisionsScreen> {
         context,
       ),
       navigationBar: CupertinoNavigationBar(
-        middle: const Text('Decisions'),
+        middle: Text(
+          _data != null && _data!.totalCount > 0
+              ? 'Decisions (${_data!.totalCount})'
+              : 'Decisions',
+        ),
         trailing: CupertinoButton(
           padding: EdgeInsets.zero,
           onPressed: _loading ? null : _load,

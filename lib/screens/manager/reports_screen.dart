@@ -130,23 +130,40 @@ class _ReportsScreenState extends State<ReportsScreen> {
                                           ),
                                         ],
                                       ),
+                                      const SizedBox(height: 10),
+                                      Container(
+                                        padding: const EdgeInsets.all(10),
+                                        decoration: BoxDecoration(
+                                          color: CupertinoDynamicColor.resolve(
+                                            AppleColors.fill,
+                                            context,
+                                          ),
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                        ),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              'Yard Full: ${row['yard_full'] ?? 0} • Yard Empty: ${row['yard_empty'] ?? 0} • Vehicles: ${row['vehicles'] ?? 0}',
+                                              style: TextStyle(
+                                                fontSize: 13,
+                                                color: secondary,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 3),
+                                            Text(
+                                              'At Litro: ${row['at_litro'] ?? 0} • On Loan: ${row['on_loan'] ?? 0} • Defective: ${row['defective'] ?? 0}',
+                                              style: TextStyle(
+                                                fontSize: 13,
+                                                color: secondary,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
                                       const SizedBox(height: 8),
-                                      Text(
-                                        'Yard Full: ${row['yard_full'] ?? 0} • Yard Empty: ${row['yard_empty'] ?? 0} • Vehicles: ${row['vehicles'] ?? 0}',
-                                        style: TextStyle(
-                                          fontSize: 13.5,
-                                          color: secondary,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 2),
-                                      Text(
-                                        'At Litro: ${row['at_litro'] ?? 0} • On Loan: ${row['on_loan'] ?? 0} • Defective: ${row['defective'] ?? 0}',
-                                        style: TextStyle(
-                                          fontSize: 13.5,
-                                          color: secondary,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 4),
                                       Text(
                                         'Physical: ${row['physical_total'] ?? 0} vs Accounted: ${row['accounted_total'] ?? 0}',
                                         style: const TextStyle(
