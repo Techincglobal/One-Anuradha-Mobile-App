@@ -209,6 +209,19 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: _RoleTile(data: tile),
                     ),
                   ),
+                const SizedBox(height: 12),
+                Center(
+                  child: Text(
+                    'Pull down to refresh roles & trips',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: CupertinoDynamicColor.resolve(
+                        AppleColors.tertiaryLabel,
+                        context,
+                      ),
+                    ),
+                  ),
+                ),
               ]),
             ),
           ),
@@ -408,11 +421,15 @@ class _RoleTile extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 46,
-            height: 46,
+            width: 48,
+            height: 48,
             decoration: BoxDecoration(
               color: resolved.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(13),
+              border: Border.all(
+                color: resolved.withValues(alpha: 0.22),
+                width: 0.5,
+              ),
             ),
             child: Icon(data.icon, color: resolved, size: 24),
           ),
