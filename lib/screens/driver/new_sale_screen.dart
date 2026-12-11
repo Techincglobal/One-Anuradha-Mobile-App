@@ -581,13 +581,33 @@ class _NewSaleScreenState extends State<NewSaleScreen> {
             AppleCard(
               padding: EdgeInsets.zero,
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(14),
-                child: SizedBox(
-                  height: 140,
-                  child: Signature(
-                    controller: _sigController,
-                    backgroundColor: CupertinoColors.white,
-                  ),
+                borderRadius: BorderRadius.circular(16),
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: 150,
+                      child: Signature(
+                        controller: _sigController,
+                        backgroundColor: CupertinoColors.white,
+                      ),
+                    ),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      color: CupertinoDynamicColor.resolve(
+                        AppleColors.fill,
+                        context,
+                      ),
+                      child: Text(
+                        'Ask customer to sign above with their finger',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 11.5, color: secondary),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
