@@ -270,27 +270,37 @@ class _CashierScreenState extends State<CashierScreen> {
                                     TextStyle(fontSize: 13, color: secondary),
                               ),
                               const SizedBox(height: 12),
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: _CashCol(
-                                      label: 'Cash',
-                                      value: item.expectedCash,
-                                    ),
+                              Container(
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: CupertinoDynamicColor.resolve(
+                                    AppleColors.fill,
+                                    context,
                                   ),
-                                  Expanded(
-                                    child: _CashCol(
-                                      label: 'Cheques',
-                                      value: item.expectedCheques,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: _CashCol(
+                                        label: 'Cash',
+                                        value: item.expectedCash,
+                                      ),
                                     ),
-                                  ),
-                                  Expanded(
-                                    child: _CashCol(
-                                      label: 'Credit',
-                                      value: item.creditSales,
+                                    Expanded(
+                                      child: _CashCol(
+                                        label: 'Cheques',
+                                        value: item.expectedCheques,
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                    Expanded(
+                                      child: _CashCol(
+                                        label: 'Credit',
+                                        value: item.creditSales,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                               const SizedBox(height: 12),
                               ApplePrimaryButton(

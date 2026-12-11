@@ -89,17 +89,28 @@ class _GateCheckScreenState extends State<GateCheckScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    'Or type the trip number',
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: CupertinoDynamicColor.resolve(
-                        AppleColors.secondaryLabel,
-                        context,
+                  Row(
+                    children: [
+                      const Icon(
+                        CupertinoIcons.doc_text_search,
+                        size: 16,
+                        color: AppleColors.primary,
                       ),
-                    ),
+                      const SizedBox(width: 6),
+                      Text(
+                        'Or type the trip number',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: CupertinoDynamicColor.resolve(
+                            AppleColors.secondaryLabel,
+                            context,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 10),
                   CupertinoTextField(
                     controller: _codeController,
                     placeholder: 'TRIP-2026-00001',
