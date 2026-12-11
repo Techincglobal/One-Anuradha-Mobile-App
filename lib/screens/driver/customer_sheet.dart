@@ -117,6 +117,27 @@ class _CustomerSearchScreenState extends State<CustomerSearchScreen> {
                               ),
                               child: Row(
                                 children: [
+                                  Container(
+                                    width: 38,
+                                    height: 38,
+                                    decoration: BoxDecoration(
+                                      color: AppleColors.primary
+                                          .withValues(alpha: 0.14),
+                                      borderRadius: BorderRadius.circular(19),
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                      c.customerName.isNotEmpty
+                                          ? c.customerName[0].toUpperCase()
+                                          : 'C',
+                                      style: const TextStyle(
+                                        color: AppleColors.primary,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 16,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
                                   Expanded(
                                     child: Column(
                                       crossAxisAlignment:
