@@ -497,12 +497,27 @@ class _YardTripsScreenState extends State<YardTripsScreen> {
                               ),
                               const SizedBox(height: 10),
                               if (trip.status == 'Draft') ...[
-                                Text(
-                                  'Supervisor load: ${trip.supervisorLoadSubmitted ? 'in' : 'waiting'} • Security load: ${trip.securityLoadSubmitted ? 'in' : 'waiting'}',
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    color: secondary,
-                                  ),
+                                Wrap(
+                                  spacing: 6,
+                                  runSpacing: 6,
+                                  children: [
+                                    ApplePill(
+                                      text: trip.supervisorLoadSubmitted
+                                          ? 'Supervisor: in'
+                                          : 'Supervisor: waiting',
+                                      color: trip.supervisorLoadSubmitted
+                                          ? AppleColors.success
+                                          : AppleColors.warning,
+                                    ),
+                                    ApplePill(
+                                      text: trip.securityLoadSubmitted
+                                          ? 'Security: in'
+                                          : 'Security: waiting',
+                                      color: trip.securityLoadSubmitted
+                                          ? AppleColors.success
+                                          : AppleColors.warning,
+                                    ),
+                                  ],
                                 ),
                                 const SizedBox(height: 10),
                                 Wrap(
