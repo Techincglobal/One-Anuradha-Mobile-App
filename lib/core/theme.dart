@@ -31,7 +31,7 @@ class AppleFormat {
   }
 }
 
-class AppleCard extends StatelessWidget {
+class AppleCard extends StatefulWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
   final EdgeInsetsGeometry? margin;
@@ -48,9 +48,16 @@ class AppleCard extends StatelessWidget {
   });
 
   @override
+  State<AppleCard> createState() => _AppleCardState();
+}
+
+class _AppleCardState extends State<AppleCard> {
+  bool _pressed = false;
+
+  @override
   Widget build(BuildContext context) {
     final bg = CupertinoDynamicColor.resolve(
-      backgroundColor ?? AppleColors.cardBg,
+      widget.backgroundColor ?? AppleColors.cardBg,
       context,
     );
     final borderColor = CupertinoDynamicColor.resolve(
@@ -59,24 +66,50 @@ class AppleCard extends StatelessWidget {
     ).withValues(alpha: 0.28);
 
     final box = Container(
-      margin: margin,
-      padding: padding,
+      margin: widget.margin,
+      padding: widget.padding,
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: borderColor, width: 0.5),
       ),
-      child: child,
+      child: widget.child,
     );
 
-    if (onTap == null) return box;
+    if (widget.onTap == null) return box;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
+      onTapDown: (_) => setState(() => _pressed = true),
+      onTapUp: (_) => setState(() => _pressed = false),
+      onTapCancel: () => setState(() => _pressed = false),
       onTap: () {
         HapticFeedback.selectionClick();
-        onTap!();
+        widget.onTap!();
       },
-      child: box,
+      child: AnimatedScale(
+        scale: _pressed ? 0.985 : 1.0,
+        duration: const Duration(milliseconds: 110),
+        curve: Curves.easeOut,
+        child: box,
+      ),
+    );
+  }
+}
+
+class AppleDivider extends StatelessWidget {
+  final double indent;
+
+  const AppleDivider({super.key, this.indent = 16});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 0.5,
+      margin: EdgeInsets.only(left: indent),
+      color: CupertinoDynamicColor.resolve(
+        AppleColors.separator,
+        context,
+      ).withValues(alpha: 0.4),
     );
   }
 }
