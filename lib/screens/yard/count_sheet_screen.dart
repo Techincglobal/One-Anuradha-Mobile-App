@@ -122,12 +122,26 @@ class _CountSheetScreenState extends State<CountSheetScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              '${_sheet!.vehicle} • ${_sheet!.trip}',
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                              ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    '${_sheet!.vehicle} • ${_sheet!.trip}',
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                                if (_sheet!.isOpen)
+                                  ApplePill(
+                                    text: _sheet!.isTotal
+                                        ? 'Total: $_total'
+                                        : 'Total: ${_full.values.fold<int>(0, (a, b) => a + b) + (_sheet!.withEmpties ? _empty.values.fold<int>(0, (a, b) => a + b) : 0)}',
+                                    color: AppleColors.primary,
+                                  ),
+                              ],
                             ),
                             const SizedBox(height: 4),
                             Text(
