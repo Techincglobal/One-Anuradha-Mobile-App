@@ -169,28 +169,45 @@ class _DriverTripScreenState extends State<DriverTripScreen> {
                                 ),
                                 const SizedBox(height: 10),
                                 if (_detail != null) ...[
-                                  Padding(
+                                  AppleCard(
                                     padding: const EdgeInsets.symmetric(
-                                      horizontal: 4,
+                                      horizontal: 14,
+                                      vertical: 12,
                                     ),
                                     child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text(
-                                          _detail!.name,
-                                          style: TextStyle(
-                                            fontSize: 13,
-                                            color: secondary,
-                                            fontWeight: FontWeight.w600,
+                                        const Icon(
+                                          CupertinoIcons.car_detailed,
+                                          size: 20,
+                                          color: AppleColors.primary,
+                                        ),
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                _detail!.name,
+                                                style: const TextStyle(
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+                                              if (_detail!.route.isNotEmpty)
+                                                Text(
+                                                  _detail!.route,
+                                                  style: TextStyle(
+                                                    fontSize: 12.5,
+                                                    color: secondary,
+                                                  ),
+                                                ),
+                                            ],
                                           ),
                                         ),
-                                        Text(
-                                          _detail!.route,
-                                          style: TextStyle(
-                                            fontSize: 13,
-                                            color: secondary,
-                                          ),
+                                        ApplePill(
+                                          text: '${_sales.length} sales',
+                                          color: AppleColors.primary,
                                         ),
                                       ],
                                     ),
